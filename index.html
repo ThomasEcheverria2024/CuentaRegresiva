@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b3a">
+  <meta name="description" content="La cuenta regresiva para la próxima pesca en Bahía San Blas.">
+  <title>Cuenta regresiva a San Blas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fff8df;
+      --muted: #c4d7cc;
+      --coral: #ff684f;
+      --sun: #f5d365;
+      --deep: #073b3a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background-color: var(--deep);
+      background-image:
+        linear-gradient(90deg, rgb(4 35 35 / 88%) 0%, rgb(4 42 42 / 69%) 52%, rgb(4 35 35 / 37%) 100%),
+        linear-gradient(0deg, rgb(4 35 35 / 43%), transparent 48%),
+        url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=85");
+      background-position: center;
+      background-size: cover;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    main {
+      width: min(100% - 40px, 1040px);
+      padding: 48px 0 42px;
+      animation: arrive 700ms ease-out both;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--sun);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 30px;
+      height: 2px;
+      background: var(--coral);
+      content: "";
+    }
+
+    h1 {
+      margin: 24px 0 0;
+      font-family: "Barlow Condensed", Impact, sans-serif;
+      font-size: clamp(88px, 16vw, 174px);
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: .78;
+      text-transform: uppercase;
+    }
+
+    .destination {
+      margin: 20px 0 0;
+      color: var(--sun);
+      font-family: "Barlow Condensed", Impact, sans-serif;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .crew {
+      margin: 10px 0 0;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 760px;
+      margin-top: 48px;
+      border-top: 1px solid rgb(255 248 223 / 43%);
+      border-bottom: 1px solid rgb(255 248 223 / 43%);
+    }
+
+    .unit {
+      min-width: 0;
+      padding: 15px 20px 18px 0;
+    }
+
+    .unit + .unit {
+      padding-left: 20px;
+      border-left: 1px solid rgb(255 248 223 / 32%);
+    }
+
+    .value {
+      display: block;
+      font-family: "Barlow Condensed", Impact, sans-serif;
+      font-size: clamp(54px, 9.5vw, 92px);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .label {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 760px;
+      margin-top: 22px;
+    }
+
+    .date {
+      margin: 0;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+
+    .timezone {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    button {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 2px;
+      color: #173b35;
+      background: var(--sun);
+      font: 700 13px "DM Sans", sans-serif;
+      cursor: pointer;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    button:hover { background: #ffe48c; transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+    .toast {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: var(--sun);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .finished { color: var(--coral); }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      main { width: min(100% - 32px, 420px); padding: 38px 0 28px; }
+      .eyebrow { font-size: 10px; letter-spacing: 1.5px; }
+      h1 { margin-top: 28px; font-size: clamp(78px, 23vw, 120px); }
+      .destination { margin-top: 17px; }
+      .timer { margin-top: 38px; }
+      .unit { padding: 13px 8px 14px 0; }
+      .unit + .unit { padding-left: 9px; }
+      .value { font-size: clamp(42px, 13vw, 64px); }
+      .label { font-size: 9px; letter-spacing: .8px; }
+      .footer { align-items: flex-start; margin-top: 18px; }
+      .date { font-size: 12px; }
+      button { padding: 0 12px; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Operativo: paciencia en retirada</div>
+    <h1 id="headline">Faltan</h1>
+    <p class="destination">🎣 Bahía San Blas</p>
+    <p class="crew">MAXI · LUCHO · THOMY · EL TÍO</p>
+
+    <section class="timer" aria-label="Tiempo que falta para la salida">
+      <div class="unit"><span class="value" id="days">000</span><span class="label">Días</span></div>
+      <div class="unit"><span class="value" id="hours">00</span><span class="label">Horas</span></div>
+      <div class="unit"><span class="value" id="minutes">00</span><span class="label">Minutos</span></div>
+      <div class="unit"><span class="value" id="seconds">00</span><span class="label">Segundos</span></div>
+    </section>
+
+    <div class="footer">
+      <p class="date">27 DIC · 00:00<span class="timezone">Hora de Argentina · preparen las cañas</span></p>
+      <button id="share" type="button" title="Compartir la cuenta regresiva">↗ Compartir</button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const target = Date.UTC(2026, 11, 27, 3, 0, 0);
+    const fields = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+
+    function updateCountdown() {
+      const remaining = Math.max(0, target - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      fields.days.textContent = String(days).padStart(3, "0");
+      fields.hours.textContent = String(hours).padStart(2, "0");
+      fields.minutes.textContent = String(minutes).padStart(2, "0");
+      fields.seconds.textContent = String(seconds).padStart(2, "0");
+
+      if (remaining === 0) {
+        document.getElementById("headline").textContent = "¡A pescar!";
+        document.getElementById("headline").classList.add("finished");
+      }
+
+      return { days, hours, minutes, seconds };
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById("share").addEventListener("click", async () => {
+      const time = updateCountdown();
+      const link = /^https?:$/.test(location.protocol) ? `\n${location.href}` : "";
+      const text = `FALTAN ${time.days} días, ${time.hours} horas, ${time.minutes} minutos y ${time.seconds} segundos para la pesca en Bahía San Blas. ¡Preparen las cañas!${link}`;
+
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "Cuenta regresiva a San Blas", text });
+        } else {
+          await navigator.clipboard.writeText(text);
+          document.getElementById("toast").textContent = "Invitación copiada. ¡Que no decaiga la ansiedad!";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          document.getElementById("toast").textContent = "No se pudo compartir desde este navegador.";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
